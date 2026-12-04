@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fff6ef">
+<title>两周年快乐 · 李瑞云 &amp; 匡昱西</title>
+<meta name="description" content="给匡昱西：我们的两周年纪念小惊喜。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fff6ef'/%3E%3Cpath d='M32 50C14 39 12 28 20 23c5-3 10 0 12 4 2-4 7-7 12-4 8 5 6 16-12 27z' fill='%23ff6f86'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     原模板配色与骨架保留，下面带 [NEW] 的是两周年版新增部分
+     ============================================================ */
+  :root{
+    --cream:#fff6ef;
+    --blush:#ffe3ea;
+    --blush-deep:#ffc9d6;
+    --mocha:#8a5a3b;
+    --mocha-dark:#5e3a24;
+    --milk:#fffaf3;
+    --milk-shadow:#e8ddce;
+    --heart:#ff6f86;
+    --heart-soft:#ffb3c0;
+    --text:#5c4033;
+    --cotton:#f3e3d3;      /* [NEW] 两周年配色 */
+    --gold:#e0a96d;        /* [NEW] 点缀金 */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'Quicksand','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+    background:linear-gradient(160deg,var(--cream) 0%,var(--blush) 55%,var(--blush-deep) 100%);
+    color:var(--text);
+    overflow:hidden;
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  h1,h2,h3{font-family:'ZCOOL KuaiLe','Baloo 2','PingFang SC','Microsoft YaHei',cursive;margin:0;}
+  button{font-family:'ZCOOL KuaiLe','Baloo 2','PingFang SC','Microsoft YaHei',cursive;}
+
+  /* floating hearts background（原模板保留） */
+  #heartLayer{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1;}
+  .floaty{
+    position:absolute; bottom:-40px; color:var(--heart-soft); opacity:.7;
+    animation:floatUp linear infinite; font-size:18px; user-select:none;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:.8;}
+    100%{transform:translateY(-110vh) translateX(20px) rotate(30deg); opacity:0;}
+  }
+
+  .stage{
+    position:relative; z-index:2; width:100%; max-width:460px;
+    height:100vh; max-height:900px; margin:0 auto;
+    display:flex; align-items:center; justify-content:center; padding:24px;
+  }
+
+  /* [改写] 用 visibility/opacity 代替 display:none，切换时淡入缩放才真正生效 */
+  .card{
+    position:absolute; inset:24px;
+    background:rgba(255,255,255,.58);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    border-radius:32px;
+    border:2px solid rgba(255,255,255,.75);
+    box-shadow:0 20px 50px rgba(140,90,70,.18);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:30px 22px;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:scale(.92);
+    transition:opacity .45s ease, transform .45s ease, visibility .45s;
+    overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--blush-deep) transparent;
+  }
+  .card.active{opacity:1; visibility:visible; pointer-events:auto; transform:scale(1);}
+  .card::-webkit-scrollbar{width:5px;}
+  .card::-webkit-scrollbar-thumb{background:var(--blush-deep); border-radius:9px;}
+
+  .eyebrow{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--mocha); opacity:.7; margin-bottom:8px; flex-shrink:0;
+  }
+  .title{
+    font-size:25px; color:var(--mocha-dark); line-height:1.35;
+    margin-bottom:10px; flex-shrink:0;
+  }
+  .subtext{
+    font-size:14.5px; line-height:1.75; color:var(--text);
+    max-width:330px; margin-bottom:18px; flex-shrink:0;
+  }
+  .tiny{font-size:12px; opacity:.65; margin-top:10px; flex-shrink:0;}
+
+  /* ---------- Bear construction（原模板 CSS 原样保留） ---------- */
+  .bear-scene{width:220px; height:180px; position:relative; margin-bottom:14px; flex-shrink:0;}
+  .bear{position:absolute; bottom:0; width:100px; height:120px; animation:bob 2.6s ease-in-out infinite; cursor:pointer;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-8px) rotate(1deg);}}
+  .bear .ear{position:absolute; top:-10px; width:30px; height:30px; border-radius:50%;}
+  .bear .ear.l{left:2px;} .bear .ear.r{right:2px;}
+  .bear .head{position:absolute; top:0; left:12px; width:76px; height:70px; border-radius:50% 50% 46% 46%;}
+  .bear .muzzle{position:absolute; top:34px; left:32px; width:36px; height:26px; border-radius:50%; background:var(--milk);}
+  .bear .nose{position:absolute; top:38px; left:44px; width:12px; height:9px; border-radius:50%; background:var(--mocha-dark);}
+  .bear .eye{position:absolute; top:24px; width:6px; height:6px; border-radius:50%; background:var(--mocha-dark); animation:blink 4.5s infinite;}
+  .bear .eye.l{left:28px;} .bear .eye.r{left:58px;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(.1);}}
+  .bear .body{position:absolute; top:56px; left:20px; width:60px; height:60px; border-radius:44% 44% 50% 50%;}
+  .bear .arm{position:absolute; top:64px; width:20px; height:34px; border-radius:20px; transform-origin:top center;}
+  .bear .arm.l{left:6px; animation:wave 2.2s ease-in-out infinite;}
+  .bear .arm.r{right:6px;}
+  @keyframes wave{0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-24deg);}}
+  .bear .leg{position:absolute; top:104px; width:22px; height:18px; border-radius:14px;}
+  .bear .leg.l{left:20px;} .bear .leg.r{right:20px;}
+  .bear .cheek{position:absolute; top:44px; width:10px; height:6px; border-radius:50%; background:var(--heart-soft); opacity:.8;}
+  .bear .cheek.l{left:20px;} .bear .cheek.r{left:66px;}
+  .bear.milk .ear,.bear.milk .head,.bear.milk .body,.bear.milk .arm,.bear.milk .leg{background:var(--milk); box-shadow:inset -4px -4px 0 rgba(0,0,0,.04);}
+  .bear.mocha .ear,.bear.mocha .head,.bear.mocha .body,.bear.mocha .arm,.bear.mocha .leg{background:var(--mocha); box-shadow:inset -4px -4px 0 rgba(0,0,0,.08);}
+  .bear.mocha .eye{background:#2e1b10;}
+  .bear.mocha .muzzle{background:#e8c9a3;}
+  .bear.mocha .nose{background:#2e1b10;}
+  .bear.pos-left{left:6px;}
+  /* [改写] 原模板中 pos-right 的 scaleX(-1) 会被 bob 动画的 transform 覆盖，
+     单独给右侧小熊一套「带镜像」的呼吸动画，翻转才不会丢失 */
+  .bear.pos-right{right:6px; animation:bobMirror 2.6s ease-in-out infinite;}
+  @keyframes bobMirror{
+    0%,100%{transform:scaleX(-1) translateY(0) rotate(-1deg);}
+    50%{transform:scaleX(-1) translateY(-8px) rotate(1deg);}
+  }
+  .bear.pos-center{left:60px;}
+  .heart-pop{
+    position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+    font-size:20px; color:var(--heart); animation:pop 1.8s ease-in-out infinite; opacity:0;
+  }
+  @keyframes pop{
+    0%{opacity:0; transform:translate(-50%,10px) scale(.6);}
+    30%{opacity:1; transform:translate(-50%,-6px) scale(1);}
+    60%{opacity:.6; transform:translate(-50%,-18px) scale(.9);}
+    100%{opacity:0; transform:translate(-50%,-28px) scale(.7);}
+  }
+  .hug .bear.pos-left{animation:hugLeft 1.6s ease forwards, bob 2.6s ease-in-out infinite 1.6s;}
+  .hug .bear.pos-right{animation:hugRight 1.6s ease forwards, bobMirror 2.6s ease-in-out infinite 1.6s;}
+  @keyframes hugLeft{from{left:6px;} to{left:38px;}}
+  @keyframes hugRight{from{right:6px; transform:scaleX(-1);} to{right:38px; transform:scaleX(-1);}}
+
+  /* ---------- Buttons & dots（原模板保留 + 微调） ---------- */
+  .btn-row{display:flex; gap:14px; position:relative; flex-shrink:0; flex-wrap:wrap; justify-content:center;}
+  button{
+    font-size:16px; border:none; border-radius:999px; padding:12px 26px; cursor:pointer;
+    box-shadow:0 8px 18px rgba(140,90,70,.25); transition:transform .15s ease, box-shadow .15s ease;
+  }
+  button:hover{box-shadow:0 10px 22px rgba(140,90,70,.32);}
+  button:active{transform:scale(.95);}
+  .btn-yes{background:var(--heart); color:#fff;}
+  .btn-no{background:#fff; color:var(--mocha); border:2px solid var(--blush-deep); position:relative;}
+  .btn-next{background:var(--mocha); color:#fff; margin-top:4px;}
+  .btn-again{background:var(--mocha); color:#fff;}
+  .dots{
+    position:absolute; bottom:12px; left:0; right:0;
+    display:flex; justify-content:center; gap:6px; z-index:3;
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--blush-deep); opacity:.5; transition:opacity .3s,width .3s;}
+  .dot.active{opacity:1; width:18px; border-radius:4px; background:var(--heart);}
+
+  /* ============================================================
+     [NEW] 两周年版新增组件
+     ============================================================ */
+
+  /* 大数字 2 / 两周年徽章 */
+  .anniv-badge{
+    position:relative; width:132px; height:132px; margin:2px auto 12px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 35% 30%, #fffdf9, var(--cotton));
+    border:3px solid rgba(255,255,255,.9);
+    border-radius:50%; box-shadow:0 10px 26px rgba(140,90,70,.18);
+    animation:breathe 3.4s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:scale(1);} 50%{transform:scale(1.045);}}
+  .anniv-badge .num{
+    font-family:'Baloo 2','ZCOOL KuaiLe',cursive; font-size:76px; font-weight:800;
+    line-height:1; color:var(--heart); text-shadow:2px 3px 0 rgba(255,255,255,.9);
+  }
+  .anniv-badge .num small{font-size:22px; color:var(--mocha); margin-left:2px;}
+  .anniv-badge .ribbon{
+    position:absolute; bottom:-10px; left:50%; transform:translateX(-50%);
+    background:var(--mocha); color:#fffaf3; font-size:11px; letter-spacing:2px;
+    padding:4px 14px; border-radius:999px; white-space:nowrap;
+    box-shadow:0 4px 10px rgba(94,58,36,.25);
+  }
+
+  /* 实时计时器 */
+  .counter{
+    display:flex; gap:8px; justify-content:center; margin:6px 0 14px; flex-shrink:0;
+  }
+  .counter .unit{
+    background:var(--milk); border-radius:16px; padding:10px 6px; min-width:62px;
+    box-shadow:0 6px 16px rgba(140,90,70,.13); border:1px solid rgba(255,255,255,.9);
+  }
+  .counter .val{
+    display:block; font-family:'Baloo 2',cursive; font-size:26px; font-weight:800;
+    color:var(--mocha-dark); line-height:1.1; font-variant-numeric:tabular-nums;
+  }
+  .counter .lab{display:block; font-size:11px; color:var(--mocha); opacity:.7; margin-top:2px;}
+  .stat-line{
+    font-size:13px; color:var(--mocha); background:rgba(255,255,255,.55);
+    border-radius:999px; padding:7px 16px; display:inline-block; margin-bottom:14px; flex-shrink:0;
+  }
+
+  /* 时间轴 */
+  .timeline{
+    width:100%; max-width:330px; text-align:left; margin:2px 0 16px;
+    position:relative; padding-left:22px; flex-shrink:0;
+  }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:8px; bottom:8px;
+    width:2px; background:linear-gradient(var(--heart-soft),var(--gold));
+    border-radius:2px;
+  }
+  .tl-item{position:relative; margin-bottom:11px;}
+  .tl-item::before{
+    content:''; position:absolute; left:-21px; top:5px; width:9px; height:9px;
+    border-radius:50%; background:var(--heart); border:2px solid #fff;
+    box-shadow:0 0 0 2px var(--blush-deep);
+  }
+  .tl-date{font-family:'Baloo 2',cursive; font-size:12px; font-weight:700; color:var(--mocha); opacity:.75;}
+  .tl-title{font-size:15px; font-weight:700; color:var(--mocha-dark); margin:1px 0 2px;}
+  .tl-desc{font-size:12.5px; line-height:1.55; color:var(--text); opacity:.85;}
+
+  /* 回忆小卡 */
+  .memories{
+    display:flex; gap:10px; width:100%; max-width:340px; justify-content:center;
+    margin:4px 0 14px; flex-shrink:0;
+  }
+  .memory{
+    flex:1; min-width:0; aspect-ratio:3/4; border-radius:14px; overflow:hidden;
+    background:#fff; padding:5px 5px 0; cursor:pointer;
+    box-shadow:0 6px 16px rgba(140,90,70,.16);
+    transition:transform .22s ease; position:relative;
+  }
+  .memory:nth-child(1){transform:rotate(-4deg);}
+  .memory:nth-child(3){transform:rotate(4deg);}
+  .memory:hover{transform:rotate(0deg) translateY(-4px); z-index:2;}
+  .memory .frame{
+    width:100%; height:78%; border-radius:10px; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(150deg,var(--blush),var(--cotton));
+  }
+  .memory:nth-child(2) .frame{background:linear-gradient(150deg,#ffe9d6,#f7c9c9);}
+  .memory:nth-child(3) .frame{background:linear-gradient(150deg,#f6dfd0,#e8c9a3);}
+  .memory img{width:100%; height:100%; object-fit:cover; display:block;}
+  .memory .ph-no{font-family:'Baloo 2',cursive; font-size:30px; font-weight:800; color:rgba(255,255,255,.85);}
+  .memory .cap{font-size:11px; color:var(--mocha-dark); padding:6px 2px 0; line-height:1.3;}
+  .memory .dt{font-size:10px; color:var(--mocha); opacity:.6; display:block;}
+  .lightbox{
+    position:fixed; inset:0; background:rgba(60,38,26,.72); z-index:20;
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s;
+  }
+  .lightbox.show{opacity:1; visibility:visible;}
+  .lightbox-inner{
+    background:var(--milk); border-radius:22px; padding:14px 14px 18px;
+    max-width:330px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.3);
+  }
+  .lightbox-inner img{width:100%; border-radius:14px; display:block; margin-bottom:10px;}
+  .lightbox-inner .ph-big{
+    height:220px; border-radius:14px; margin-bottom:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2',cursive; font-size:64px; font-weight:800; color:rgba(255,255,255,.9);
+    background:linear-gradient(150deg,var(--blush),var(--cotton));
+  }
+  .lightbox-inner p{margin:0; font-size:14px; color:var(--mocha-dark);}
+  .lightbox-inner small{display:block; margin-top:4px; opacity:.6;}
+
+  /* 信纸 */
+  .letter-box{
+    background:var(--milk); border-radius:20px; padding:18px 20px;
+    box-shadow:0 8px 20px rgba(140,90,70,.15);
+    max-width:330px; font-size:13.5px; line-height:1.85; color:var(--mocha-dark);
+    margin-bottom:14px; text-align:left; flex-shrink:0;
+    border-left:3px solid var(--blush-deep);
+    /* 情书过长时，信件区域内部可滚动，标题与按钮保持可见 */
+    overflow-y:auto; max-height:52vh;
+    scrollbar-width:thin; scrollbar-color:var(--blush-deep) transparent;
+  }
+  .letter-box::-webkit-scrollbar{width:5px;}
+  .letter-box::-webkit-scrollbar-thumb{background:var(--blush-deep); border-radius:9px;}
+  .letter-box p{margin:0 0 9px;}
+  .letter-box p:last-child{margin-bottom:0;}
+  .sign{font-family:'ZCOOL KuaiLe','Baloo 2',cursive; color:var(--heart); font-size:17px; margin-bottom:14px; flex-shrink:0;}
+
+  /* 音乐开关 & 彩蛋提示 */
+  .music-toggle{
+    position:fixed; top:16px; right:16px; z-index:12;
+    width:38px; height:38px; border-radius:50%; padding:0;
+    background:rgba(255,255,255,.75); color:var(--mocha);
+    border:1px solid rgba(255,255,255,.9); font-size:17px; line-height:1;
+    box-shadow:0 6px 16px rgba(140,90,70,.18);
+  }
+  .music-toggle.on{background:var(--heart); color:#fff;}
+  .toast{
+    position:fixed; left:50%; bottom:70px; transform:translate(-50%,12px);
+    background:var(--mocha-dark); color:#fffaf3; font-size:13px;
+    padding:9px 18px; border-radius:999px; z-index:15;
+    opacity:0; transition:opacity .3s, transform .3s; pointer-events:none; white-space:nowrap;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+  .confetti{position:fixed; top:-20px; z-index:18; pointer-events:none; font-size:16px; animation:fall linear forwards;}
+  @keyframes fall{
+    0%{transform:translateY(-20px) rotate(0deg); opacity:1;}
+    100%{transform:translateY(105vh) rotate(540deg); opacity:0;}
+  }
+
+  @media (max-width:380px), (max-height:720px){
+    .card{padding:20px 16px; border-radius:26px;}
+    .title{font-size:21px;}
+    .subtext{font-size:13px; margin-bottom:12px;}
+    .bear-scene{transform:scale(.82); margin-bottom:2px; height:150px;}
+    .anniv-badge{width:100px; height:100px;}
+    .anniv-badge .num{font-size:56px;}
+    .counter .unit{min-width:52px; padding:8px 4px;}
+    .counter .val{font-size:21px;}
+    button{padding:10px 20px; font-size:14px;}
+    .letter-box{font-size:12.5px; padding:14px 16px;}
+    .timeline{margin-bottom:10px;}
+    .tl-item{margin-bottom:8px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="heartLayer"></div>
+<button class="music-toggle" id="musicToggle" title="背景音乐开关" aria-label="背景音乐开关">&#9834;</button>
+<div class="toast" id="toast"></div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner" id="lightboxInner"></div>
+</div>
+
+<div class="stage">
+
+  <!-- SLIDE 1 · 开场 -->
+  <div class="card active" id="slide1">
+    <div class="eyebrow">a little something for you</div>
+    <h1 class="title">两周年啦，我做了个小惊喜</h1>
+    <p class="subtext" id="s1sub">要打开看看吗？</p>
+    <div class="bear-scene" data-bears="milk-left,mocha-right"></div>
+    <div class="btn-row">
+      <button class="btn-yes" onclick="goTo(2)">好呀，打开</button>
+      <button class="btn-no" id="noBtn" onmouseover="dodge()" ontouchstart="dodge()" onclick="goTo(9)">不要</button>
+    </div>
+    <div class="tiny">提示：戳一戳小熊会有小惊喜</div>
+  </div>
+
+  <!-- SLIDE 2 · 两周年主视觉 -->
+  <div class="card" id="slide2">
+    <div class="eyebrow" id="s2range">2024 &rarr; 2026</div>
+    <div class="anniv-badge">
+      <span class="num">2<small>周年</small></span>
+      <span class="ribbon">两周年</span>
+    </div>
+    <h1 class="title" id="s2title">两周年快乐，我的 匡昱西</h1>
+    <div class="bear-scene" data-bears="milk-left,mocha-right" data-heart="&#128149;"></div>
+    <p class="subtext" id="s2sub">两年，24 个月，730 天。和你在一起的日子，每一天都软乎乎的。</p>
+    <button class="btn-next" onclick="goTo(3)">继续 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 3 · 实时计时器 [NEW] -->
+  <div class="card" id="slide3">
+    <div class="eyebrow">our little clock</div>
+    <h2 class="title">我们已经一起走过</h2>
+    <div class="counter" id="counter">
+      <div class="unit"><span class="val" id="cDays">0</span><span class="lab">天</span></div>
+      <div class="unit"><span class="val" id="cHours">0</span><span class="lab">时</span></div>
+      <div class="unit"><span class="val" id="cMins">0</span><span class="lab">分</span></div>
+      <div class="unit"><span class="val" id="cSecs">0</span><span class="lab">秒</span></div>
+    </div>
+    <div class="stat-line" id="statLine">第 2 年 &middot; 未完待续</div>
+    <div class="bear-scene" data-bears="milk-left,mocha-right" data-heart="&#129505;"></div>
+    <p class="subtext">秒针每走一格，就又多喜欢你一点点。而且它还在继续走。</p>
+    <button class="btn-next" onclick="goTo(4)">看看这两年 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 4 · 两周年时间轴 [NEW] -->
+  <div class="card" id="slide4">
+    <div class="eyebrow">these two years</div>
+    <h2 class="title">我们的小小时间轴</h2>
+    <div class="timeline" id="timeline"></div>
+    <button class="btn-next" onclick="goTo(5)">下一页 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 5 · 回忆相册 [NEW] -->
+  <div class="card" id="slide5">
+    <div class="eyebrow">little moments</div>
+    <h2 class="title">被我偷偷存下来的瞬间</h2>
+    <div class="memories" id="memories"></div>
+    <p class="subtext" style="margin-bottom:12px;">点开可以放大</p>
+    <button class="btn-next" onclick="goTo(6)">还有话想说 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 6 · 两周年情书（原 "My Wish For You" 改写） -->
+  <div class="card" id="slide6">
+    <div class="eyebrow">a letter for our 2nd year</div>
+    <h2 class="title">两周年，写给最爱的匡昱西</h2>
+    <div class="letter-box" id="letterBox"></div>
+    <div class="sign" id="sign"></div>
+    <button class="btn-next" onclick="goTo(7)">抱一下 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 7 · 虚拟拥抱（保留原 hug 动画） -->
+  <div class="card hug" id="slide7">
+    <div class="eyebrow">sending this your way</div>
+    <h2 class="title">隔空抱一下</h2>
+    <div class="bear-scene" data-bears="milk-left,mocha-right" data-heart="&#128151;"></div>
+    <p class="subtext">不管今天是不是在同一座城市，这个抱抱都算数。想你，也想见到你。</p>
+    <button class="btn-next" onclick="goTo(8)">最后一个问题 &rarr;</button>
+  </div>
+
+  <!-- SLIDE 8 · 续约（原 "Will You Be Mine" 改写为两周年续约） -->
+  <div class="card" id="slide8">
+    <div class="eyebrow">one last question</div>
+    <h1 class="title">下一个两年，还续约吗？</h1>
+    <div class="bear-scene" data-bears="milk-center"></div>
+    <p class="subtext">不用回答，我已经替你按好了「当然」。</p>
+    <div class="btn-row">
+      <button class="btn-yes" onclick="goTo(10)">当然，一直续下去</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 · 点错了「不要」的彩蛋分支 -->
+  <div class="card" id="slide9">
+    <div class="eyebrow">oops</div>
+    <h1 class="title">哎呀，这个按钮会跑掉的</h1>
+    <div class="bear-scene" data-bears="mocha-center"></div>
+    <p class="subtext">都两周年了，还想拒绝我呀。再给你一次机会。</p>
+    <button class="btn-again" onclick="goTo(1)">重新来一次</button>
+  </div>
+
+  <!-- SLIDE 10 · 结尾 + 撒花 -->
+  <div class="card" id="slide10">
+    <div class="eyebrow">just us</div>
+    <h1 class="title">两周年快乐，明年见</h1>
+    <div class="bear-scene hug" data-bears="milk-left,mocha-right" data-heart="&#128150;"></div>
+    <p class="subtext" id="s10sub">李瑞云 &amp; 匡昱西，第二年，未完待续。</p>
+    <div class="btn-row">
+      <button class="btn-again" onclick="goTo(1)">再爱一次</button>
+    </div>
+    <div class="tiny">两周年 &middot; 未完待续</div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+/* ==================================================================
+   ★★★ 这里只需要改这一块：把内容换成你们自己的 ★★★
+   ------------------------------------------------------------------
+   nameA / nameB   : 两只小熊的名字（白熊 / 棕熊），也会出现在标题里
+   startDate       : 你们在一起的第一天，格式 YYYY-MM-DD
+                     计时器会自动算天数，不用手动改「730 天」
+   years           : 第几周年（默认 2）
+   timeline        : 时间轴节点，可自由增删
+   photos          : 回忆照片。把图片放进同目录的 photos/ 文件夹，
+                     然后写 src:"photos/1.jpg"；留空则显示设计占位卡
+   letter          : 两周年情书，数组里每一段是一行
+   signature       : 落款
+   whispers        : 戳小熊时随机冒出的小情话
+   ================================================================== */
+const CONFIG = {
+  nameA: "李瑞云",
+  nameB: "匡昱西",
+  startDate: "2024-12-08",
+  years: 2,
+  timeline: [
+    { date: "2024.12.08", title: "在一起的第一天", desc: "从那天起，「我」慢慢变成了「我们」。" },
+    { date: "2025.12.08", title: "第一个一周年",   desc: "虽然要去学校但那天和你一起的电影时光非常美好" },
+    { date: "2026.春天",   title: "数不清的小日子", desc: "一起走过的小巷 为数不多的一起做饭 一起去旅游 一起睡觉。" },
+    { date: "2026.12.08", title: "两周年 · 今天",   desc: "正是现在 让我们渡过不止这一个两周年。" }
+  ],
+  photos: [
+    { src: "IMG_20261204_154425.jpg",   caption: "早期合照",   date: "2024" },
+    { src: "mmexport1771045115266.jpg", caption: "帅哥与美女", date: "2025" },
+    { src: "mmexport1792851573503.jpg", caption: "最近的我们", date: "2026" }
+  ],
+  letter: [
+    "今天是我们在一起的两周年。写下“两周年”这三个字时，我脑子里闪过的，是那条窄窄的小巷子，还有食堂那张餐桌，松潘的酒店，你家的厨房和匡猪猪香香的床。",
+    "我们不在一个班，白天几乎见不着面，只有晚饭那点时间能待在一起。每天最后一节课下课铃一响，我就期待与你见面 你也总是出现在楼梯口。我们端着饭盘坐在一起，聊些有的没的：今天数学考砸了，英语老师又拖堂了，匡昱西猪瘾犯了。虽然就几十分钟，可那顿饭是一整天里我最期待的时刻。",
+    "周天返校时，我们又可以亲嘴了，你那个时候好腼腆。拐进那条小巷子。我一把把你拽进来。然后我们就那样抱着。你的脸贴在我校服胸口，我的心跳快得藏不住（只有前几次）。抱着抱着，我又忍不住亲你。那段时间很短，却足够让我撑过一整个星期，直到下一次的拥抱。",
+    "高三前是双休，周五晚自习一放，我们就坐你妈妈的车走一段。你妈妈知道我们的事，只是当着家长的面，我还是有点不好意思，非常尴尬呀。下了车，我们一起走到地铁站，这段路也是我非常期待的时候，因为又可以亲亲你了。只是和去学校那段路不同 它是昏暗的，但也有不同的风味。后来你往家的方向走，而我只能飞奔回家不然被我爸妈发现端倪就完了，不过能和你在一起一切都值得。高三变成周六下午放假，我们就一起坐电瓶车到地铁站，那段路不长，感觉每次一眨眼就过了。但我可以在后座抱着你的腰 软软的 好舒服呀。",
+    "那两年，我们在老师面前藏得严严实实（其实所有人都知道了)，我们也在学校拍合照。成人礼和戏剧之夜都是我心里宝贵的记忆。这些比什么浪漫都浪漫。后来高考结束，我们经历了一段非常美好的时光 我们一起去旅游，我买菜给你做好吃的，在沙发上亲亲 在床上亲亲 时刻都能牵你的手，一起去做戒指一起去逛好多好多的地方。",
+    "我们以为终于不用再避着老师了。但快乐的时间很短暂，录取通知书一来，你在长沙，我在四川。以前是在同一个学校要避开老师，后来成了长沙和四川之间天天视频。大一这一年，我在视频里看你吃好的，听你给我分享开心的事，看你因为班长的杂事崩溃。虽然都是日常 但是你给我说了我就非常开心，你在我看不见的地方渡过每一天，我在你看不见的地方想你。",
+    "可你知道吗，比起高中在小巷子里抱你、亲你，在视屏里面聊着我们的点点滴滴，我更想以后时刻站在你身边。不用掐着时间见面。等放假，等毕业，等我们不用再算车次，不用再对着屏幕说晚安。",
+    "两周年了。从高中的小心翼翼，暑假的胶粘，到现在隔着屏幕的晚安。我们在学校渡过一年多 在暑假疯狂见面，异地了大半年，可我还是觉得，能跟你在一起，是我高中做过最不后悔的一件事。",
+    "再等等我。总有一天，我们会住在同一个城市，每天一起吃饭，周末窝在家里，饭后散散步 养一只属于我们的小猫小狗，每天睁眼就是你，想干嘛就干嘛。",
+    "两周年快乐，我的女孩。"
+  ],
+  signature: "永远爱你的 李瑞云",
+  whispers: [
+    "今天也想你一点点",
+    "两周年了，还是好喜欢你",
+    "抱一下，不许躲",
+    "明天的份也预定了",
+    "和你在一起，时间又好快又好慢",
+    "嗯，就赖着不走了"
+  ]
+};
+
+/* ==================================================================
+   下面基本不用改：页面逻辑（沿用原模板的翻页 / 躲避 / 爱心）
+   ================================================================== */
+
+/* ---------- 用配置填充页面文案 ---------- */
+const $ = id => document.getElementById(id);
+const startDate = new Date(CONFIG.startDate + 'T00:00:00');
+const now0 = new Date();
+const sYear = startDate.getFullYear();
+const eYear = sYear + CONFIG.years;
+
+$('s1sub').textContent = `给 ${CONFIG.nameB} 准备了一个小东西，要打开看看吗？`;
+$('s2range').textContent = `${sYear} → ${eYear} · OUR ${CONFIG.years} YEARS`;
+$('s2title').textContent = `${CONFIG.years}周年快乐，我的 ${CONFIG.nameB}`;
+$('s2sub').textContent = `${CONFIG.years} 年，${CONFIG.years * 12} 个月。和你在一起的日子，每一天都软乎乎的。`;
+$('s10sub').innerHTML = `${CONFIG.nameA} &amp; ${CONFIG.nameB}，第 ${CONFIG.years} 年，未完待续。`;
+const totalDays = Math.max(0, Math.floor((now0 - startDate) / 86400000));
+$('statLine').textContent = `第 ${CONFIG.years} 年 · 未完待续 · 已共同拥有 ${totalDays} 个日出`;
+
+$('timeline').innerHTML = CONFIG.timeline.map(t =>
+  `<div class="tl-item"><div class="tl-date">${t.date}</div><div class="tl-title">${t.title}</div><div class="tl-desc">${t.desc}</div></div>`
+).join('');
+
+$('letterBox').innerHTML = CONFIG.letter.map(p => `<p>${p}</p>`).join('');
+$('sign').textContent = CONFIG.signature;
+
+$('memories').innerHTML = CONFIG.photos.map((p, i) => `
+  <div class="memory" data-i="${i}">
+    <div class="frame">${p.src
+      ? `<img src="${p.src}" alt="${p.caption}">`
+      : `<span class="ph-no">0${i + 1}</span>`}</div>
+    <div class="cap">${p.caption}<span class="dt">${p.date}</span></div>
+  </div>`).join('');
+
+/* ---------- 小熊生成器（原模板里每页重复的 14 个 div 抽成函数） ---------- */
+function bearHTML(type, pos){
+  const cls = `bear ${type} pos-${pos}`;
+  return `<div class="${cls}" data-bear="1">
+    <div class="ear l"></div><div class="ear r"></div>
+    <div class="head"></div><div class="muzzle"></div><div class="nose"></div>
+    <div class="eye l"></div><div class="eye r"></div>
+    <div class="cheek l"></div><div class="cheek r"></div>
+    <div class="body"></div>
+    <div class="arm l"></div><div class="arm r"></div>
+    <div class="leg l"></div><div class="leg r"></div>
+  </div>`;
+}
+document.querySelectorAll('[data-bears]').forEach(scene => {
+  const bears = scene.dataset.bears.split(',').map(s => {
+    const [type, pos] = s.trim().split('-');
+    return bearHTML(type, pos);
+  }).join('');
+  const heart = scene.dataset.heart ? `<div class="heart-pop">${scene.dataset.heart}</div>` : '';
+  scene.innerHTML = heart + bears;
+});
+
+/* ---------- 翻页与进度点（沿用原模板 goTo / renderDots） ---------- */
+const totalMain = [1,2,3,4,5,6,7,8,10];   // 9 是「点错」分支，不进进度条
+function renderDots(current){
+  const dotsEl = $('dots');
+  dotsEl.innerHTML = '';
+  if(current === 9) return;
+  totalMain.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (n === current ? ' active' : '');
+    dotsEl.appendChild(d);
+  });
+}
+let currentSlide = 1;
+function goTo(n){
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  $('slide' + n).classList.add('active');
+  $('slide' + n).scrollTop = 0;
+  currentSlide = n;
+  renderDots(n);
+  if(n === 10) celebrate();
+}
+function dodge(){
+  const btn = $('noBtn');
+  const maxX = 90, maxY = 40;
+  btn.style.transform = `translate(${(Math.random() - .5) * 2 * maxX}px, ${(Math.random() - .5) * 2 * maxY}px)`;
+}
+
+/* ---------- 实时计时器 [NEW] ---------- */
+function pad(v){ return String(v).padStart(2, '0'); }
+function tick(){
+  const diff = Math.max(0, Date.now() - startDate.getTime());
+  const s = Math.floor(diff / 1000);
+  $('cDays').textContent  = Math.floor(s / 86400);
+  $('cHours').textContent = pad(Math.floor(s / 3600) % 24);
+  $('cMins').textContent  = pad(Math.floor(s / 60) % 60);
+  $('cSecs').textContent  = pad(s % 60);
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- 浮动爱心（原模板保留） ---------- */
+const layer = $('heartLayer');
+const symbols = ['&#128151;','&#129505;','&#128149;','&#129504;'];
+function spawnHeart(){
+  const el = document.createElement('div');
+  el.className = 'floaty';
+  el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (14 + Math.random() * 16) + 'px';
+  const dur = 6 + Math.random() * 6;
+  el.style.animationDuration = dur + 's';
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000);
+}
+setInterval(spawnHeart, 700);
+for(let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 300);
+
+/* ---------- 戳小熊冒情话 [NEW] ---------- */
+let toastTimer;
+function showToast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+}
+document.addEventListener('click', e => {
+  const bear = e.target.closest('[data-bear]');
+  if(bear){
+    showToast(CONFIG.whispers[Math.floor(Math.random() * CONFIG.whispers.length)]);
+    burstHearts(bear);
+  }
+});
+function burstHearts(origin){
+  const r = origin.getBoundingClientRect();
+  for(let i = 0; i < 5; i++){
+    const h = document.createElement('div');
+    h.innerHTML = '&#128149;';
+    h.style.cssText = `position:fixed;z-index:16;pointer-events:none;font-size:${12 + Math.random() * 12}px;left:${r.left + r.width / 2}px;top:${r.top + 10}px;transition:transform 1s ease-out,opacity 1s ease-out;`;
+    document.body.appendChild(h);
+    requestAnimationFrame(() => {
+      h.style.transform = `translate(${(Math.random() - .5) * 120}px, -${60 + Math.random() * 70}px) rotate(${(Math.random() - .5) * 60}deg)`;
+      h.style.opacity = '0';
+    });
+    setTimeout(() => h.remove(), 1100);
+  }
+}
+
+/* ---------- 回忆放大 [NEW] ---------- */
+document.querySelectorAll('.memory').forEach(m => {
+  m.addEventListener('click', () => {
+    const p = CONFIG.photos[+m.dataset.i];
+    $('lightboxInner').innerHTML = (p.src
+      ? `<img src="${p.src}" alt="${p.caption}">`
+      : `<div class="ph-big">0${+m.dataset.i + 1}</div>`)
+      + `<p>${p.caption}</p><small>${p.date} · 我们的两年</small>`;
+    $('lightbox').classList.add('show');
+  });
+});
+$('lightbox').addEventListener('click', () => $('lightbox').classList.remove('show'));
+
+/* ---------- 结尾撒花 [NEW] ---------- */
+function celebrate(){
+  const bits = ['&#128149;','&#129505;','&#10022;','&#129504;','&#10084;'];
+  for(let i = 0; i < 46; i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.innerHTML = bits[Math.floor(Math.random() * bits.length)];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = (12 + Math.random() * 16) + 'px';
+    c.style.animationDuration = (2.4 + Math.random() * 2.2) + 's';
+    c.style.animationDelay = (Math.random() * .8) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5200);
+  }
+}
+
+/* ---------- 八音盒背景音乐（Web Audio，零外部文件，默认关闭） ---------- */
+const MELODY = [
+  [523.25,.42],[587.33,.42],[659.25,.42],[783.99,.84],
+  [659.25,.42],[587.33,.42],[523.25,.84],
+  [440,.42],[493.88,.42],[523.25,.42],[659.25,.84],
+  [587.33,.42],[523.25,.42],[493.88,.84],
+  [523.25,.42],[587.33,.42],[659.25,.42],[783.99,.42],[880,1.1],
+  [783.99,.42],[659.25,.42],[587.33,.42],[523.25,1.2]
+];
+let audioCtx = null, musicOn = false, noteIndex = 0, musicTimer = null;
+function playNote(freq, dur){
+  if(!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'triangle'; o.frequency.value = freq;
+  const t = audioCtx.currentTime;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(.055, t + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur * 1.6);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur * 1.7);
+}
+function musicLoop(){
+  if(!musicOn) return;
+  const [f, d] = MELODY[noteIndex % MELODY.length];
+  playNote(f, d); noteIndex++;
+  musicTimer = setTimeout(musicLoop, d * 1000);
+}
+$('musicToggle').addEventListener('click', () => {
+  musicOn = !musicOn;
+  $('musicToggle').classList.toggle('on', musicOn);
+  $('musicToggle').innerHTML = musicOn ? '&#9835;' : '&#9834;';
+  if(musicOn){
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume();
+    musicLoop();
+    showToast('音乐开啦，音量调小了些');
+  } else {
+    clearTimeout(musicTimer);
+  }
+});
+
+/* ---------- 键盘左右翻页 [NEW] ---------- */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ $('lightbox').classList.remove('show'); return; }
+  if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = totalMain.indexOf(currentSlide);
+  if(i < 0) return;
+  const next = e.key === 'ArrowRight' ? Math.min(i + 1, totalMain.length - 1) : Math.max(i - 1, 0);
+  goTo(totalMain[next]);
+});
+
+renderDots(1);
+</script>
+
+</body>
+</html>
